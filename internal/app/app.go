@@ -55,8 +55,9 @@ type App struct {
 	// resolving server names, installing firewall rules. It is held across
 	// seconds by design, which is exactly why it has to be a different lock
 	// from the one readers use.
-	applyMu   sync.Mutex
-	refreshMu sync.Mutex
+	applyMu     sync.Mutex
+	zapretRetry *time.Timer // protected by applyMu
+	refreshMu   sync.Mutex
 
 	runtime  *core.Runtime
 	coreMgr  *cores.Manager
@@ -1017,6 +1018,7 @@ func (a *App) setLastError(msg string) {
 func (a *App) bringUp(ctx context.Context) error {
 	// Detected outside the lock: it shells out to nft, and nothing that runs a
 	// subprocess may hold the lock every status request needs.
+	a.cancelZapretRetry()
 	zapret := netfw.DetectZapret(ctx)
 
 	a.mu.Lock()
@@ -1105,9 +1107,43 @@ func (a *App) bringUp(ctx context.Context) error {
 	// zapret's injected packets are locally originated and would otherwise be
 	// swallowed by the tunnel's own routing before reaching the provider.
 	a.applyZapretRoute(ctx, zapret, zapretMode)
+	if !zapret && zapretMode == config.ZapretShare {
+		a.retryZapret(60)
+	}
 
 	a.startMonitor(ctx, sbOpts)
 	return nil
+}
+
+// OpenWrt may start Docker before the firewall service. Caller holds applyMu.
+func (a *App) retryZapret(left int) {
+	var timer *time.Timer
+	timer = time.AfterFunc(5*time.Second, func() {
+		a.applyMu.Lock()
+		defer a.applyMu.Unlock()
+		if a.zapretRetry != timer {
+			return
+		}
+		a.zapretRetry = nil
+		ctx, cancel := context.WithTimeout(context.Background(), 4*time.Second)
+		defer cancel()
+		if netfw.DetectZapret(ctx) {
+			a.mu.Lock()
+			a.zapret = true
+			a.mu.Unlock()
+			a.applyZapretRoute(ctx, true, config.ZapretShare)
+		} else if left > 1 {
+			a.retryZapret(left - 1)
+		}
+	})
+	a.zapretRetry = timer
+}
+
+func (a *App) cancelZapretRetry() {
+	if a.zapretRetry != nil {
+		a.zapretRetry.Stop()
+		a.zapretRetry = nil
+	}
 }
 
 // applyZapretRoute installs or removes the routing exemption for a DPI
@@ -1146,6 +1182,7 @@ func (a *App) Disconnect(ctx context.Context) error {
 			a.setLastError(err.Error())
 		}
 	}
+	a.cancelZapretRetry()
 	_ = netfw.New(netfw.DefaultConfig()).RemoveZapretRoute(ctx, netfw.ZapretExemptBit)
 
 	if rt == nil {

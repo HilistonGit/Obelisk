@@ -44,7 +44,7 @@ func DetectZapret(ctx context.Context) bool {
 func detectZapretIn(tables string) bool {
 	for _, line := range strings.Split(tables, "\n") {
 		switch strings.TrimSpace(line) {
-		case "table inet zapret", "table ip zapret", "table ip6 zapret":
+		case "table inet zapret", "table ip zapret", "table ip6 zapret", "table inet zapret2", "table ip zapret2", "table ip6 zapret2":
 			return true
 		}
 	}

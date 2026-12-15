@@ -26,6 +26,8 @@ func TestDetectZapret(t *testing.T) {
 		want   bool
 	}{
 		{"zapret present", tableRunner{tables: "table inet fw4\ntable inet zapret\ntable ip nat\n"}, true},
+		{"zapret2", tableRunner{tables: "table inet zapret2\n"}, true},
+		{"similar", tableRunner{tables: "table inet zapret20\n"}, false},
 		{"nothing but the firewall", tableRunner{tables: "table inet fw4\ntable ip nat\n"}, false},
 		{"a table merely named similarly", tableRunner{tables: "table inet fw4\ntable inet zapretx\n"}, false},
 		{"no nft at all", tableRunner{fail: true}, false},
