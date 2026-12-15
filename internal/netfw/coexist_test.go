@@ -27,6 +27,12 @@ func TestDetectZapret(t *testing.T) {
 	}{
 		{"zapret present", tableRunner{tables: "table inet fw4\ntable inet zapret\ntable ip nat\n"}, true},
 		{"zapret2", tableRunner{tables: "table inet zapret2\n"}, true},
+		{"legacy IPv4", tableRunner{tables: "table ip zapret\n"}, true},
+		{"legacy IPv6", tableRunner{tables: "table ip6 zapret\n"}, true},
+		{"zapret2 IPv4", tableRunner{tables: "table ip zapret2\n"}, true},
+		{"zapret2 IPv6", tableRunner{tables: "table ip6 zapret2\n"}, true},
+		{"both generations", tableRunner{tables: "table inet zapret\ntable inet zapret2\n"}, true},
+		{"unrelated suffix", tableRunner{tables: "table inet zapret2_backup\n"}, false},
 		{"similar", tableRunner{tables: "table inet zapret20\n"}, false},
 		{"nothing but the firewall", tableRunner{tables: "table inet fw4\ntable ip nat\n"}, false},
 		{"a table merely named similarly", tableRunner{tables: "table inet fw4\ntable inet zapretx\n"}, false},
