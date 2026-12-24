@@ -38,7 +38,7 @@ ARG VERSION=dev
 
 RUN --mount=type=cache,target=/go/pkg/mod \
     --mount=type=cache,target=/root/.cache/go-build \
-    set -eux; \
+    set -eu; \
     export CGO_ENABLED=0 GOOS="${TARGETOS}" GOARCH="${TARGETARCH}"; \
     case "${TARGETARCH}${TARGETVARIANT}" in \
       armv5)          export GOARM=5 ;; \
@@ -75,7 +75,7 @@ ARG TARGETVARIANT
 # GITHUB_TOKEN is optional and only raises the API rate limit; anonymous builds
 # work fine. Passed as a secret so it never lands in an image layer.
 RUN --mount=type=secret,id=github_token,required=false \
-    set -eux; \
+    set -eu; \
     # The runtime image is Alpine, which is musl. sing-box publishes separate
     # builds per C library, and the default one fails to exec with ENOENT on
     # musl — so the target must say "musl" or the image ships a core that

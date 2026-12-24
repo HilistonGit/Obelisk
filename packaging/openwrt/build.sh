@@ -31,9 +31,11 @@ EOF
     tar --format=gnu -C "$tmp/control" -czf "$tmp/control.tar.gz" ./control
     tar --format=gnu -C "$base" -czf "$tmp/data.tar.gz" .
     tar --format=gnu -C "$tmp" -czf "$out/obelisk_${version}-r1_openwrt-24.10_$arch.ipk" ./debian-binary ./data.tar.gz ./control.tar.gz
+    for series in 25.12 snapshot; do
     "$apk" mkpkg -I name:obelisk -I version:"$version-r1" -I arch:"$apkarch" -I license:MIT \
         -I "description:Obelisk VPN client with embedded web UI and procd service" \
-        -I "depends:$deps" -F "$base" -o "$out/obelisk_${version}-r1_openwrt-25.12_$apkarch.apk"
+        -I "depends:$deps" -F "$base" -o "$out/obelisk_${version}-r1_openwrt-${series}_$apkarch.apk"
+    done
 }
 pack x86_64 amd64
 for arch in aarch64_generic aarch64_cortex-a53 aarch64_cortex-a72 aarch64_cortex-a76; do pack "$arch" arm64; done
