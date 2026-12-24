@@ -16,7 +16,7 @@ Shadowsocks и Hysteria2. Ни одно ядро не тянет всё это �
 
 *English version: [README.md](README.md)*
 
-[**Скачать v0.1.0**](https://github.com/HilistonGit/Obelisk/releases/tag/v0.1.0) · OpenWrt 24.10 / 25.12 · Linux
+[**Скачать v0.1.1**](https://github.com/HilistonGit/Obelisk/releases/tag/v0.1.1) · OpenWrt 24.10 / 25.12 · Linux
 
 ![Панель Obelisk](docs/dashboard.png)
 
@@ -92,7 +92,7 @@ Obelisk сделан именно под роутер:
 
 ## Установка
 
-### OpenWrt · [v0.1.0](https://github.com/HilistonGit/Obelisk/releases/tag/v0.1.0)
+### OpenWrt · [v0.1.1](https://github.com/HilistonGit/Obelisk/releases/tag/v0.1.1)
 
 В пакете есть веб-интерфейс, CLI и служба procd. Ядра sing-box и Xray скачиваются отдельно. Перед установкой проверьте свободное место через `df -h /overlay`. Если Obelisk уже запущен через Docker, не запускайте второй экземпляр.
 
@@ -100,26 +100,26 @@ Obelisk сделан именно под роутер:
 
 | Архитектура | OpenWrt 24.10 | OpenWrt 25.12 |
 |---|---|---|
-| `x86_64` | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-24.10_x86_64.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-25.12_x86_64.apk) |
-| `aarch64_cortex-a72` · Raspberry Pi 4 | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-24.10_aarch64_cortex-a72.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-25.12_aarch64_cortex-a72.apk) |
-| `aarch64_cortex-a53` | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-24.10_aarch64_cortex-a53.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-25.12_aarch64_cortex-a53.apk) |
-| `aarch64_cortex-a76` | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-24.10_aarch64_cortex-a76.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-25.12_aarch64_cortex-a76.apk) |
-| `aarch64_generic` | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-24.10_aarch64_generic.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-25.12_aarch64_generic.apk) |
-| `arm_arm1176jzf-s_vfp` | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-24.10_arm_arm1176jzf-s_vfp.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-25.12_arm_arm1176jzf-s_vfp.apk) |
-| `arm_cortex-a7` | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-24.10_arm_cortex-a7.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-25.12_arm_cortex-a7.apk) |
-| `arm_cortex-a7_neon-vfpv4` | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-24.10_arm_cortex-a7_neon-vfpv4.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-25.12_arm_cortex-a7_neon-vfpv4.apk) |
-| `arm_cortex-a7_vfpv4` | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-24.10_arm_cortex-a7_vfpv4.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-25.12_arm_cortex-a7_vfpv4.apk) |
-| `mips_24kc` | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-24.10_mips_24kc.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-25.12_mips_24kc.apk) |
-| `mipsel_24kc` | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-24.10_mipsel_24kc.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-25.12_mipsel_24kc.apk) |
-| `riscv64_riscv64` / `riscv64_generic` | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-24.10_riscv64_riscv64.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-25.12_riscv64_generic.apk) |
+| `x86_64` | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.1/obelisk_0.1.1-r1_openwrt-24.10_x86_64.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.1/obelisk_0.1.1-r1_openwrt-25.12_x86_64.apk) |
+| `aarch64_cortex-a72` · Raspberry Pi 4 | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.1/obelisk_0.1.1-r1_openwrt-24.10_aarch64_cortex-a72.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.1/obelisk_0.1.1-r1_openwrt-25.12_aarch64_cortex-a72.apk) |
+| `aarch64_cortex-a53` | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.1/obelisk_0.1.1-r1_openwrt-24.10_aarch64_cortex-a53.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.1/obelisk_0.1.1-r1_openwrt-25.12_aarch64_cortex-a53.apk) |
+| `aarch64_cortex-a76` | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.1/obelisk_0.1.1-r1_openwrt-24.10_aarch64_cortex-a76.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.1/obelisk_0.1.1-r1_openwrt-25.12_aarch64_cortex-a76.apk) |
+| `aarch64_generic` | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.1/obelisk_0.1.1-r1_openwrt-24.10_aarch64_generic.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.1/obelisk_0.1.1-r1_openwrt-25.12_aarch64_generic.apk) |
+| `arm_arm1176jzf-s_vfp` | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.1/obelisk_0.1.1-r1_openwrt-24.10_arm_arm1176jzf-s_vfp.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.1/obelisk_0.1.1-r1_openwrt-25.12_arm_arm1176jzf-s_vfp.apk) |
+| `arm_cortex-a7` | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.1/obelisk_0.1.1-r1_openwrt-24.10_arm_cortex-a7.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.1/obelisk_0.1.1-r1_openwrt-25.12_arm_cortex-a7.apk) |
+| `arm_cortex-a7_neon-vfpv4` | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.1/obelisk_0.1.1-r1_openwrt-24.10_arm_cortex-a7_neon-vfpv4.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.1/obelisk_0.1.1-r1_openwrt-25.12_arm_cortex-a7_neon-vfpv4.apk) |
+| `arm_cortex-a7_vfpv4` | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.1/obelisk_0.1.1-r1_openwrt-24.10_arm_cortex-a7_vfpv4.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.1/obelisk_0.1.1-r1_openwrt-25.12_arm_cortex-a7_vfpv4.apk) |
+| `mips_24kc` | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.1/obelisk_0.1.1-r1_openwrt-24.10_mips_24kc.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.1/obelisk_0.1.1-r1_openwrt-25.12_mips_24kc.apk) |
+| `mipsel_24kc` | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.1/obelisk_0.1.1-r1_openwrt-24.10_mipsel_24kc.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.1/obelisk_0.1.1-r1_openwrt-25.12_mipsel_24kc.apk) |
+| `riscv64_riscv64` / `riscv64_generic` | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.1/obelisk_0.1.1-r1_openwrt-24.10_riscv64_riscv64.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.1/obelisk_0.1.1-r1_openwrt-25.12_riscv64_generic.apk) |
 
-Скопируйте один пакет и [SHA256SUMS](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/SHA256SUMS) в `/tmp` роутера. Выполните блок своей версии. Устанавливайте только после успешной проверки. APK не подписаны, поэтому для локального пакета нужен `--allow-untrusted`.
+Скопируйте один пакет и [SHA256SUMS](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.1/SHA256SUMS) в `/tmp` роутера. Выполните блок своей версии. Устанавливайте только после успешной проверки. APK не подписаны, поэтому для локального пакета нужен `--allow-untrusted`.
 
 **OpenWrt 24.10**
 
 ```sh
 cd /tmp
-pkg="obelisk_0.1.0-r1_openwrt-24.10_$(opkg print-architecture | sort -nk3 | tail -1 | awk '{print $2}').ipk"
+pkg="obelisk_0.1.1-r1_openwrt-24.10_$(opkg print-architecture | sort -nk3 | tail -1 | awk '{print $2}').ipk"
 grep -F "  $pkg" SHA256SUMS > obelisk.sha256 && sha256sum -c obelisk.sha256 && opkg update && opkg install "/tmp/$pkg"
 ```
 
@@ -127,7 +127,7 @@ grep -F "  $pkg" SHA256SUMS > obelisk.sha256 && sha256sum -c obelisk.sha256 && o
 
 ```sh
 cd /tmp
-pkg="obelisk_0.1.0-r1_openwrt-25.12_$(cat /etc/apk/arch).apk"
+pkg="obelisk_0.1.1-r1_openwrt-25.12_$(cat /etc/apk/arch).apk"
 grep -F "  $pkg" SHA256SUMS > obelisk.sha256 && sha256sum -c obelisk.sha256 && apk update && apk add --allow-untrusted "/tmp/$pkg"
 ```
 
@@ -140,25 +140,25 @@ cat /etc/obelisk/access-token
 
 Откройте `http://<LAN-IP>:24080` и введите токен. Для запуска нужен IPv4 на интерфейсе `lan`. Храните токен в тайне. Перед обновлением сохраните копию `/etc/obelisk`.
 
-**Linux** · Архивы `obelisk-linux-<arch>-v0.1.0.tar.gz` · `amd64`, `arm64`, `armv6`, `armv7`, `mips`, `mipsle`, `riscv64`. В сборках ARM32 и MIPS32 отключена долговременная история трафика.
+**Linux** · Архивы `obelisk-linux-<arch>-v0.1.1.tar.gz` · `amd64`, `arm64`, `armv6`, `armv7`, `mips`, `mipsle`, `riscv64`. В сборках ARM32 и MIPS32 отключена долговременная история трафика.
 
 ### Как выбираются правила
 
 Сначала Obelisk проверяет ваши включённые правила, затем импортированные правила подписки текущего сервера и далее маршрут по умолчанию. В Auto список следует за выбранным сервером. Чтобы домен всегда шёл напрямую, добавьте активное правило `direct`. Отключённое правило пропускается. В режиме `share` Obelisk распознаёт таблицы `zapret` и `zapret2` и создаёт правило 8900 для пакетов с меткой `0x40000000`.
 
-### Docker (рекомендуется)
+Для OpenWrt 25.12.7 выберите APK из колонки 25.12. Для экспериментальных сборок Snapshot выберите файл с пометкой `openwrt-snapshot` в релизе. Совместимость Snapshot зависит от даты сборки.
 
-```bash
-git clone https://github.com/HilistonGit/Obelisk.git
-cd obelisk
-docker compose up -d
-docker compose logs | grep token      # токен доступа к веб-интерфейсу
+### Docker · linux/amd64, linux/arm64
+
+```sh
+docker pull ghcr.io/hilistongit/obelisk:v0.1.1
+docker run -d --name obelisk --restart unless-stopped --network host \
+  --cap-add NET_ADMIN --cap-add NET_RAW --device /dev/net/tun \
+  -v /etc/obelisk:/etc/obelisk ghcr.io/hilistongit/obelisk:v0.1.1
+docker logs obelisk 2>&1 | grep token
 ```
 
-Дальше открыть `http://<роутер>:24080`.
-
-Host-сеть для прозрачных режимов обязательна: Obelisk должен ставить свой
-интерфейс и свои правила на сетевой стек самого роутера.
+Панель доступна на порту 24080. Ограничьте доступ локальной сетью. Сохраните каталог `/etc/obelisk` при обновлении. Публикация релиза `vX.Y.Z` запускает сборку образа и пакетов. Повторный запуск доступен в Actions → Publish Obelisk.
 
 ### Бинарник
 
