@@ -15,9 +15,9 @@ supports. You get one list of servers and one switch.
 
 *Русская версия: [README.ru.md](README.ru.md)*
 
-![Obelisk dashboard](docs/dashboard.png)
+[**Download v0.1.0**](https://github.com/HilistonGit/Obelisk/releases/tag/v0.1.0) · OpenWrt 24.10 / 25.12 · Linux
 
-<!-- Replace docs/dashboard.png with a screenshot of your own Overview page. -->
+![Obelisk dashboard](docs/dashboard.png)
 
 ---
 
@@ -89,6 +89,60 @@ line does, against the same daemon.
 
 ## Install
 
+### OpenWrt · [v0.1.0](https://github.com/HilistonGit/Obelisk/releases/tag/v0.1.0)
+
+Packages include the web interface, CLI and procd service. Download sing-box and Xray separately. Check free space with `df -h /overlay`. Run only one instance of Obelisk per router, including Docker.
+
+Check `opkg print-architecture` on 24.10 or `cat /etc/apk/arch` on 25.12. Match the architecture exactly.
+
+| Architecture | OpenWrt 24.10 | OpenWrt 25.12 |
+|---|---|---|
+| `x86_64` | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-24.10_x86_64.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-25.12_x86_64.apk) |
+| `aarch64_cortex-a72` · Raspberry Pi 4 | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-24.10_aarch64_cortex-a72.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-25.12_aarch64_cortex-a72.apk) |
+| `aarch64_cortex-a53` | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-24.10_aarch64_cortex-a53.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-25.12_aarch64_cortex-a53.apk) |
+| `aarch64_cortex-a76` | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-24.10_aarch64_cortex-a76.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-25.12_aarch64_cortex-a76.apk) |
+| `aarch64_generic` | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-24.10_aarch64_generic.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-25.12_aarch64_generic.apk) |
+| `arm_arm1176jzf-s_vfp` | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-24.10_arm_arm1176jzf-s_vfp.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-25.12_arm_arm1176jzf-s_vfp.apk) |
+| `arm_cortex-a7` | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-24.10_arm_cortex-a7.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-25.12_arm_cortex-a7.apk) |
+| `arm_cortex-a7_neon-vfpv4` | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-24.10_arm_cortex-a7_neon-vfpv4.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-25.12_arm_cortex-a7_neon-vfpv4.apk) |
+| `arm_cortex-a7_vfpv4` | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-24.10_arm_cortex-a7_vfpv4.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-25.12_arm_cortex-a7_vfpv4.apk) |
+| `mips_24kc` | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-24.10_mips_24kc.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-25.12_mips_24kc.apk) |
+| `mipsel_24kc` | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-24.10_mipsel_24kc.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-25.12_mipsel_24kc.apk) |
+| `riscv64_riscv64` / `riscv64_generic` | [IPK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-24.10_riscv64_riscv64.ipk) | [APK](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/obelisk_0.1.0-r1_openwrt-25.12_riscv64_generic.apk) |
+
+Copy one package and [SHA256SUMS](https://github.com/HilistonGit/Obelisk/releases/download/v0.1.0/SHA256SUMS) to the router’s `/tmp`. Run the block for your version. Install only after verification succeeds. Local APKs are unsigned and require `--allow-untrusted`.
+
+**OpenWrt 24.10**
+
+```sh
+cd /tmp
+pkg="obelisk_0.1.0-r1_openwrt-24.10_$(opkg print-architecture | sort -nk3 | tail -1 | awk '{print $2}').ipk"
+grep -F "  $pkg" SHA256SUMS > obelisk.sha256 && sha256sum -c obelisk.sha256 && opkg update && opkg install "/tmp/$pkg"
+```
+
+**OpenWrt 25.12**
+
+```sh
+cd /tmp
+pkg="obelisk_0.1.0-r1_openwrt-25.12_$(cat /etc/apk/arch).apk"
+grep -F "  $pkg" SHA256SUMS > obelisk.sha256 && sha256sum -c obelisk.sha256 && apk update && apk add --allow-untrusted "/tmp/$pkg"
+```
+
+**First start**
+
+```sh
+obelisk core install all && /etc/init.d/obelisk enable && /etc/init.d/obelisk start
+cat /etc/obelisk/access-token
+```
+
+Open `http://<LAN-IP>:24080` and enter the token. The service requires IPv4 on the `lan` interface. Keep the token private. Back up `/etc/obelisk` before upgrading.
+
+**Linux** · Archives `obelisk-linux-<arch>-v0.1.0.tar.gz` · `amd64`, `arm64`, `armv6`, `armv7`, `mips`, `mipsle`, `riscv64`. ARM32 and MIPS32 builds omit persistent traffic history.
+
+### Which rules apply
+
+Obelisk checks enabled user rules first, then imported rules from the active server’s subscription, then the default route. Auto follows the selected server. To keep a domain direct, enable a `direct` rule. Disabled rules are skipped. In `share` mode, Obelisk detects both `zapret` and `zapret2` and creates routing rule 8900 for packets marked `0x40000000`.
+
 ### Docker (recommended)
 
 ```bash
@@ -106,7 +160,7 @@ interface and its rules on the router's own network stack.
 ### Binary
 
 ```bash
-make release                       # every OpenWrt architecture into dist/
+make release                       # seven Linux targets into dist/
 scp dist/obelisk-linux-arm64 root@router:/usr/bin/obelisk
 ssh root@router 'obelisk core install all && obelisk daemon'
 ```

@@ -59,12 +59,12 @@ release:
 		out="dist/$(BINARY)-$$os-$$arch"; \
 		env_extra=""; tags=""; \
 		case "$$arch" in \
-			arm)   env_extra="GOARM=$$variant"; out="$$out"v"$$variant"; tags="-tags nosqlite";; \
+			arm)   env_extra="GOARM=$$variant,softfloat"; out="$$out"v"$$variant"; tags="-tags nosqlite";; \
 			mips|mipsle|mips64|mips64le) env_extra="GOMIPS=$$variant"; tags="-tags nosqlite";; \
 		esac; \
 		echo "building $$out $$tags"; \
 		CGO_ENABLED=0 GOOS=$$os GOARCH=$$arch $$env_extra \
-			go build $$tags -trimpath -ldflags "$(LDFLAGS)" -o $$out $(PKG) || exit 1; \
+			go build $$tags -buildvcs=false -trimpath -ldflags "$(LDFLAGS)" -o $$out $(PKG) || exit 1; \
 	done
 	@ls -lh dist/
 

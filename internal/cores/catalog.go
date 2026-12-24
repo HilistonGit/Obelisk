@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"path/filepath"
 	"runtime"
+	"runtime/debug"
 	"strings"
 )
 
@@ -81,15 +82,20 @@ const (
 
 // CurrentTarget describes the platform Obelisk is running on.
 //
-// GOARM and GOMIPS are not observable at runtime — a binary compiled for ARMv7
-// does not carry that fact in a way the standard library exposes — so the safe
-// defaults are used: ARMv7, which every ARM router made this decade supports,
-// and softfloat, which is what OpenWrt builds its MIPS targets with.
+// Read the ARM generation from the binary, including builds with a float suffix.
 func CurrentTarget() Target {
 	t := Target{GOOS: runtime.GOOS, GOARCH: runtime.GOARCH, Libc: DetectLibc()}
 	switch t.GOARCH {
 	case "arm":
 		t.GOARM = "7"
+		if info, ok := debug.ReadBuildInfo(); ok {
+			for _, setting := range info.Settings {
+				if setting.Key == "GOARM" {
+					t.GOARM, _, _ = strings.Cut(setting.Value, ",")
+					break
+				}
+			}
+		}
 	case "mips", "mipsle", "mips64", "mips64le":
 		t.GOMIPS = "softfloat"
 	}
