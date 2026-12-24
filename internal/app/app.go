@@ -74,6 +74,7 @@ type App struct {
 	// providerRules holds the routing each subscription shipped, keyed by
 	// subscription. Cached alongside nodes to survive an offline reboot.
 	providerRules map[string]*subs.ProviderRules
+	autoNode      string // Last confirmed urltest member, guarded by mu.
 
 	// zapret is whether a DPI desynchroniser is intercepting traffic on this
 	// router. Detected before each apply, because it can be installed or
@@ -1175,6 +1176,7 @@ func (a *App) Disconnect(ctx context.Context) error {
 	a.firewall = nil
 	rt := a.runtime
 	a.connected = false
+	a.autoNode = ""
 	a.mu.Unlock()
 
 	if fw != nil {
@@ -1327,17 +1329,39 @@ func (a *App) routingConfig() (singbox.Config, error) {
 	}, nil
 }
 
-// providerRouting collects the imported rules from every enabled subscription
-// that has them. The caller holds the lock.
-func (a *App) providerRouting() ([]routing.Entry, []singbox.RuleSet) {
-	var (
-		entries []routing.Entry
-		sets    []singbox.RuleSet
-		seen    = map[string]bool{}
-	)
+// routingSource resolves node ownership by stable ID. A missing selection
+// falls back to urltest, just like the generated selector. Caller holds mu.
+func (a *App) routingSource() string {
+	if a.plan == nil {
+		return ""
+	}
+	tag := a.cfg.Settings.SelectedNode
+	if tag == "" || !a.carriesTag(tag) {
+		tag = a.autoNode
+	}
+	if tag == "" {
+		return ""
+	}
+	for _, as := range a.plan.Assignments {
+		if as.Tag == tag && as.Carried() && as.Node != nil {
+			return as.Node.Source
+		}
+	}
+	return ""
+}
 
+// Imported rules and remote sets belong to the same active provider.
+// Never fall through to another provider when import is off or empty.
+func (a *App) providerRouting() ([]routing.Entry, []singbox.RuleSet) {
+	source := a.routingSource()
+	if source == "" {
+		return nil, nil
+	}
+	var entries []routing.Entry
+	var sets []singbox.RuleSet
+	seen := map[string]bool{}
 	for _, s := range a.cfg.Subscriptions {
-		if !s.Enabled || !s.ImportRules {
+		if s.ID != source || !s.Enabled || !s.ImportRules {
 			continue
 		}
 		imported := a.providerRules[s.ID]
@@ -1346,8 +1370,7 @@ func (a *App) providerRouting() ([]routing.Entry, []singbox.RuleSet) {
 		}
 		entries = append(entries, imported.Entries...)
 		for _, rs := range imported.RuleSets {
-			// Two subscriptions can name the same public rule set; defining it
-			// twice would be rejected by the core.
+			// Duplicate set tags are rejected by the core.
 			if seen[rs.Tag] {
 				continue
 			}

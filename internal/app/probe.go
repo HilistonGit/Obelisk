@@ -20,7 +20,19 @@ func (a *App) startMonitor(ctx context.Context, opts singbox.Options) {
 	}
 
 	monitor := probe.NewMonitor(probe.NewClient(opts.ClashAPIListen, opts.ClashAPISecret))
-	monitor.OnSample = a.recordSample
+	ticks := 0
+	monitor.OnSample = func(sample probe.Sample) {
+		a.recordSample(sample)
+		ticks++
+		if ticks%5 == 1 {
+			a.mu.RLock()
+			automatic := a.connected && (a.cfg.Settings.SelectedNode == "" || !a.carriesTag(a.cfg.Settings.SelectedNode))
+			a.mu.RUnlock()
+			if automatic {
+				go a.followAuto(monitor)
+			}
+		}
+	}
 	monitor.OnLatency = a.recordLatency
 
 	a.mu.Lock()
@@ -32,6 +44,38 @@ func (a *App) startMonitor(ctx context.Context, opts singbox.Options) {
 		previous.Stop()
 	}
 	monitor.Start(ctx)
+}
+
+// Run outside the sampling goroutine because applying rules replaces
+// the monitor and waits for the old sampler to stop.
+func (a *App) followAuto(m *probe.Monitor) {
+	if !a.applyMu.TryLock() {
+		return
+	}
+	defer a.applyMu.Unlock()
+	ctx, cancel := context.WithTimeout(context.Background(), 90*time.Second)
+	defer cancel()
+	tag := a.ActiveNode(ctx)
+	a.mu.Lock()
+	if !a.connected || a.monitor != m || tag == "" || !a.carriesTag(tag) || a.carriesTag(a.cfg.Settings.SelectedNode) {
+		a.mu.Unlock()
+		return
+	}
+	old := a.autoNode
+	before := a.routingSource()
+	a.autoNode = tag
+	changed := before != a.routingSource()
+	a.mu.Unlock()
+	if !changed {
+		return
+	}
+	if err := a.bringUp(ctx); err != nil {
+		a.mu.Lock()
+		a.autoNode = old
+		a.mu.Unlock()
+		a.setLastError(err.Error())
+	}
+	a.events.publish(Event{Type: "status"})
 }
 
 // stopMonitor ends sampling. It must be called without the state lock held, for
@@ -96,11 +140,19 @@ func (a *App) SelectNode(ctx context.Context, tag string) error {
 		a.mu.Unlock()
 		return fmt.Errorf("no such server")
 	}
+	previous, previousAuto := a.cfg.Settings.SelectedNode, a.autoNode
+	before := a.routingSource()
 	a.cfg.Settings.SelectedNode = tag
+	a.autoNode = ""
+	changed := before != a.routingSource()
 	group := a.cfg.Settings.ProxyGroup
 	opts := a.singboxOptions()
 	running := a.monitor != nil && a.connected
+	connected := a.connected
 	err := a.save()
+	if err != nil {
+		a.cfg.Settings.SelectedNode, a.autoNode = previous, previousAuto
+	}
 	a.mu.Unlock()
 
 	if err != nil {
@@ -109,6 +161,9 @@ func (a *App) SelectNode(ctx context.Context, tag string) error {
 	a.events.publish(Event{Type: "nodes"})
 
 	if !running {
+		if connected && changed {
+			return a.reloadAfterChange(ctx)
+		}
 		// Nothing to push to. The choice is saved and the next connect applies
 		// it, which is what the stored default in the generated config is for.
 		return nil
@@ -124,7 +179,18 @@ func (a *App) SelectNode(ctx context.Context, tag string) error {
 
 	client := probe.NewClient(opts.ClashAPIListen, opts.ClashAPISecret)
 	if err := client.Select(ctx, group, target); err != nil {
-		return fmt.Errorf("saved, but the running core did not accept it: %w", err)
+		a.mu.Lock()
+		defer a.mu.Unlock()
+		if a.cfg.Settings.SelectedNode == tag {
+			a.cfg.Settings.SelectedNode, a.autoNode = previous, previousAuto
+			if saveErr := a.save(); saveErr != nil {
+				return fmt.Errorf("selection failed (%v), restoring selection: %w", err, saveErr)
+			}
+		}
+		return fmt.Errorf("running core rejected selection: %w", err)
+	}
+	if changed {
+		return a.reloadAfterChange(ctx)
 	}
 	// Existing connections are dropped, or the switch would only apply to ones
 	// opened afterwards and a user who changed server because the old one was

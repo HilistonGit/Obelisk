@@ -467,9 +467,8 @@ function renderProviderRules(rules, subscriptions = []) {
     const off = subscriptions.filter((s) => !s.import_rules);
     box.innerHTML = `
       <div class="card">
-        <h3>From your subscriptions <span class="muted">· none</span></h3>
-        <p class="muted small">Some providers ship a list of what should bypass the tunnel —
-          local banking, government sites, their own CDN — and Obelisk applies it beneath your own rules.
+        <h3>From the active subscription <span class="muted">· none</span></h3>
+        <p class="muted small">Only the current server's subscription supplies routing rules. Your own rules take priority. In Auto mode, rules follow the selected server.
           ${linkLists.length ? `<br><br><b>${escape(linkLists.map((s) => s.name || s.url).join(', '))}</b>
             ${linkLists.length === 1 ? 'is a list of share links' : 'are lists of share links'},
             which cannot carry routing rules. Only sing-box and Clash configurations can.` : ''}
@@ -486,12 +485,10 @@ function renderProviderRules(rules, subscriptions = []) {
   box.innerHTML = `
     <div class="card">
       <div class="card-head">
-        <h3>From your subscriptions <span class="muted">· ${rules.length}</span></h3>
+        <h3>From the active subscription <span class="muted">· ${rules.length}</span></h3>
         <span class="muted small">Applied below your own rules — anything above wins</span>
       </div>
-      <p class="muted small">Providers ship a list of what should bypass the tunnel — local banking,
-        government sites, their own CDN. These are rebuilt on every refresh and disappear with the
-        subscription. Your rules are never touched by them. Turn a provider's list off under Subscriptions.</p>
+      <p class="muted small">Rules follow the active server, including in Auto mode. You can turn off rule import for each subscription under Servers.</p>
       ${Object.entries(bySource).map(([source, items]) => `
         <div class="rules">
           ${items.slice(0, 40).map((r) => `
